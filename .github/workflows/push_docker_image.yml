@@ -102,6 +102,6 @@ jobs:
         with:
           context: .
           file: ./Dockerfile_gh
-          platforms: linux/amd64,linux/arm64,linux/arm/v7
+          platforms: linux/amd64,linux/arm64
           push: true
           tags: ${{ steps.meta.outputs.tags }}

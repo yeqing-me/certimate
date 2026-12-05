@@ -60,14 +60,8 @@ jobs:
           GOOS: linux
         run: |
           mkdir -p dist/linux
-          for ARCH in amd64 arm64 armv7; do
-            if [ "$ARCH" == "armv7" ]; then
-              go env -w GOARCH=arm
-              go env -w GOARM=7
-            else
-              go env -w GOARCH=$ARCH
-              go env -u GOARM
-            fi
+          for ARCH in amd64 arm64; do
+            go env -w GOARCH=$ARCH
             go build -trimpath -ldflags="-s -w" -o dist/linux/certimate_${GITHUB_REF#refs/tags/}_linux_$ARCH
           done
 
@@ -76,46 +70,6 @@ jobs:
         with:
           name: linux-binaries
           path: dist/linux/
-          retention-days: 1
-
-  build-macos:
-    needs: prepare-ui
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 1
-          persist-credentials: false
-          submodules: true
-
-      - name: Set up Go
-        uses: actions/setup-go@v7
-        with:
-          go-version-file: "go.mod"
-
-      - name: Download UI build artifacts
-        uses: actions/download-artifact@v8
-        with:
-          name: ui-build
-          path: ./ui/dist
-
-      - name: Build macOS binaries
-        env:
-          CGO_ENABLED: 0
-          GOOS: darwin
-        run: |
-          mkdir -p dist/darwin
-          for ARCH in amd64 arm64; do
-            go env -w GOARCH=$ARCH
-            go build -trimpath -ldflags="-s -w" -o dist/darwin/certimate_${GITHUB_REF#refs/tags/}_darwin_$ARCH
-          done
-
-      - name: Upload macOS binaries
-        uses: actions/upload-artifact@v7
-        with:
-          name: macos-binaries
-          path: dist/darwin/
           retention-days: 1
 
   build-windows:
@@ -147,7 +101,7 @@ jobs:
           GOEXPERIMENT: nodwarf5
         run: |
           mkdir -p dist/windows
-          for ARCH in amd64 arm64 386; do
+          for ARCH in amd64 arm64; do
             go env -w GOARCH=$ARCH
             go build -trimpath -ldflags="-s -w" -o dist/windows/certimate_${GITHUB_REF#refs/tags/}_windows_$ARCH.exe
           done
@@ -160,7 +114,7 @@ jobs:
           retention-days: 1
 
   create-release:
-    needs: [build-linux, build-macos, build-windows]
+    needs: [build-linux, build-windows]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -180,7 +134,6 @@ jobs:
         run: |
           mkdir -p dist
           cp -r artifacts/linux-binaries/* dist/
-          cp -r artifacts/macos-binaries/* dist/
           cp -r artifacts/windows-binaries/* dist/
 
           find dist -type f -not -name "*.exe" -exec chmod +x {} \;
