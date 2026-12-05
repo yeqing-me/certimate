@@ -38,6 +38,7 @@ export const ACCESS_PROVIDERS = Object.freeze(
     BAOTAPANEL: "baotapanel",
     BAOTAPANELGO: "baotapanelgo",
     BAOTAWAF: "baotawaf",
+    BARK: "bark",
     BEGET: "beget",
     BOOKMYNAME: "bookmyname",
     BUNNY: "bunny",
@@ -297,6 +298,7 @@ export const accessProvidersMap: Map<AccessProvider["type"] | string, AccessProv
       [ACCESS_PROVIDERS.ZEROSSL, "provider.zerossl", "/imgs/providers/zerossl.svg", [ACCESS_USAGES.CA]],
       [ACCESS_PROVIDERS.ACMECA, "provider.acmeca", "/imgs/providers/acmeca.svg", [ACCESS_USAGES.CA]],
 
+      [ACCESS_PROVIDERS.BARK, "provider.bark", "/imgs/providers/bark.png", [ACCESS_USAGES.NOTIFICATION]],
       [ACCESS_PROVIDERS.EMAIL, "provider.email", "/imgs/providers/email.svg", [ACCESS_USAGES.NOTIFICATION]],
       [ACCESS_PROVIDERS.DINGTALKBOT, "provider.dingtalkbot", "/imgs/providers/dingtalk.svg", [ACCESS_USAGES.NOTIFICATION]],
       [ACCESS_PROVIDERS.LARKBOT, "provider.larkbot", "/imgs/providers/lark.svg", [ACCESS_USAGES.NOTIFICATION]],

@@ -306,6 +306,53 @@
       "label": "Baishan Cloud API token",
       "placeholder": "Please enter Baishan Cloud API token"
     },
+    "bark_server_url": {
+      "label": "Bark server URL",
+      "placeholder": "Please enter Bark server URL"
+    },
+    "bark_device_key": {
+      "label": "Device key",
+      "placeholder": "Please enter the device key",
+      "tooltip": "Find the server URL and device key on the Bark app home page."
+    },
+    "bark_group": {
+      "label": "Group (optional)",
+      "placeholder": "Please enter a group"
+    },
+    "bark_title": {
+      "label": "Custom title (optional)",
+      "placeholder": "Leave blank to use the notification subject"
+    },
+    "bark_body": {
+      "label": "Custom body (optional)",
+      "placeholder": "Leave blank to use the notification message"
+    },
+    "bark_sound": {
+      "label": "Sound (optional)",
+      "placeholder": "Select a sound",
+      "tooltip": "Built-in sounds come from the Bark app. For details, see <a href=\"https://bark.day.app/#/en-us/params?id=sound\" target=\"_blank\">https://bark.day.app/#/en-us/params?id=sound</a>"
+    },
+    "bark_level": {
+      "label": "Interruption level (optional)",
+      "placeholder": "Select an interruption level",
+      "tooltip": "The interruption level maps to Bark's level parameter. For details, see <a href=\"https://bark.day.app/#/en-us/params?id=level\" target=\"_blank\">https://bark.day.app/#/en-us/params?id=level</a>",
+      "option": {
+        "active": "Active",
+        "timeSensitive": "Time Sensitive",
+        "passive": "Passive",
+        "critical": "Critical"
+      }
+    },
+    "bark_encryption_enabled": {
+      "label": "Enable push encryption"
+    },
+    "bark_encryption_key": {
+      "label": "Encryption key",
+      "placeholder": "Enter a 16, 24 or 32 character key",
+      "errmsg": {
+        "invalid": "The key must be 16, 24 or 32 characters"
+      }
+    },
     "baotapanel_server_url": {
       "label": "aaPanel server URL",
       "placeholder": "Please enter aaPanel server URL",

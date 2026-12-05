@@ -33,6 +33,7 @@ const (
 	AccessProviderTypeBaotaPanel          = AccessProviderType("baotapanel")
 	AccessProviderTypeBaotaPanelGo        = AccessProviderType("baotapanelgo")
 	AccessProviderTypeBaotaWAF            = AccessProviderType("baotawaf")
+	AccessProviderTypeBark                = AccessProviderType("bark")
 	AccessProviderTypeBeget               = AccessProviderType("beget")
 	AccessProviderTypeBookMyName          = AccessProviderType("bookmyname")
 	AccessProviderTypeBunny               = AccessProviderType("bunny")
@@ -498,6 +499,7 @@ func (t NotificationProviderType) String() string {
 NOTICE: If you add new constant, please keep ASCII order.
 */
 const (
+	NotificationProviderTypeBark        = NotificationProviderType(AccessProviderTypeBark)
 	NotificationProviderTypeDingTalkBot = NotificationProviderType(AccessProviderTypeDingTalkBot)
 	NotificationProviderTypeDiscordBot  = NotificationProviderType(AccessProviderTypeDiscordBot)
 	NotificationProviderTypeEmail       = NotificationProviderType(AccessProviderTypeEmail)

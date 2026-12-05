@@ -132,6 +132,18 @@ type AccessConfigForBaotaWAF struct {
 	AllowInsecureConnections bool   `json:"allowInsecureConnections,omitempty"`
 }
 
+type AccessConfigForBark struct {
+	ServerUrl         string `json:"serverUrl,omitempty"`
+	DeviceKey         string `json:"deviceKey"`
+	Group             string `json:"group,omitempty"`
+	Title             string `json:"title,omitempty"`
+	Body              string `json:"body,omitempty"`
+	Sound             string `json:"sound,omitempty"`
+	Level             string `json:"level,omitempty"`
+	EncryptionEnabled bool   `json:"encryptionEnabled,omitempty"`
+	EncryptionKey     string `json:"encryptionKey,omitempty"`
+}
+
 type AccessConfigForBeget struct {
 	Username    string `json:"username"`
 	ApiPassword string `json:"apiPassword"`

@@ -306,6 +306,53 @@
       "label": "白山云 API Token",
       "placeholder": "请输入白山云 API Token"
     },
+    "bark_server_url": {
+      "label": "Bark 服务地址",
+      "placeholder": "请输入 Bark 服务地址"
+    },
+    "bark_device_key": {
+      "label": "设备 Key",
+      "placeholder": "请输入设备 Key",
+      "tooltip": "在 Bark App 首页查看服务器地址和设备 Key。"
+    },
+    "bark_group": {
+      "label": "推送分组（可选）",
+      "placeholder": "请输入推送分组"
+    },
+    "bark_title": {
+      "label": "自定义标题（可选）",
+      "placeholder": "留空时使用通知主题"
+    },
+    "bark_body": {
+      "label": "自定义内容（可选）",
+      "placeholder": "留空时使用通知内容"
+    },
+    "bark_sound": {
+      "label": "铃声（可选）",
+      "placeholder": "请选择铃声",
+      "tooltip": "内置铃声来自 Bark App，详见 <a href=\"https://bark.day.app/#/params?id=sound\" target=\"_blank\">https://bark.day.app/#/params?id=sound</a>"
+    },
+    "bark_level": {
+      "label": "推送级别（可选）",
+      "placeholder": "请选择推送级别",
+      "tooltip": "推送级别对应 Bark 的 level 参数，详见 <a href=\"https://bark.day.app/#/params?id=level\" target=\"_blank\">https://bark.day.app/#/params?id=level</a>",
+      "option": {
+        "active": "普通",
+        "timeSensitive": "时效性",
+        "passive": "静默",
+        "critical": "重要警告"
+      }
+    },
+    "bark_encryption_enabled": {
+      "label": "启用推送加密"
+    },
+    "bark_encryption_key": {
+      "label": "加密密钥",
+      "placeholder": "请输入 16、24 或 32 位密钥",
+      "errmsg": {
+        "invalid": "密钥长度必须为 16、24 或 32 个字符"
+      }
+    },
     "baotapanel_server_url": {
       "label": "宝塔面板服务地址",
       "placeholder": "请输入宝塔面板服务地址",

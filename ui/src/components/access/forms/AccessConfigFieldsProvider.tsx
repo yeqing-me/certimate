@@ -22,6 +22,7 @@ import AccessConfigFieldsProviderBaishan from "./AccessConfigFieldsProviderBaish
 import AccessConfigFieldsProviderBaotaPanel from "./AccessConfigFieldsProviderBaotaPanel";
 import AccessConfigFieldsProviderBaotaPanelGo from "./AccessConfigFieldsProviderBaotaPanelGo";
 import AccessConfigFieldsProviderBaotaWAF from "./AccessConfigFieldsProviderBaotaWAF";
+import AccessConfigFieldsProviderBark from "./AccessConfigFieldsProviderBark";
 import AccessConfigFieldsProviderBeget from "./AccessConfigFieldsProviderBeget";
 import AccessConfigFieldsProviderBookMyName from "./AccessConfigFieldsProviderBookMyName";
 import AccessConfigFieldsProviderBunny from "./AccessConfigFieldsProviderBunny";
@@ -154,6 +155,7 @@ const providerComponentMap: Partial<Record<AccessProviderType, React.ComponentTy
   [ACCESS_PROVIDERS.BAOTAPANEL]: AccessConfigFieldsProviderBaotaPanel,
   [ACCESS_PROVIDERS.BAOTAPANELGO]: AccessConfigFieldsProviderBaotaPanelGo,
   [ACCESS_PROVIDERS.BAOTAWAF]: AccessConfigFieldsProviderBaotaWAF,
+  [ACCESS_PROVIDERS.BARK]: AccessConfigFieldsProviderBark,
   [ACCESS_PROVIDERS.BEGET]: AccessConfigFieldsProviderBeget,
   [ACCESS_PROVIDERS.BOOKMYNAME]: AccessConfigFieldsProviderBookMyName,
   [ACCESS_PROVIDERS.BUNNY]: AccessConfigFieldsProviderBunny,
