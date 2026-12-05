@@ -18,6 +18,7 @@ const (
 	SettingsNameScriptTemplate       = "scriptTemplate"
 	SettingsNameSSLProvider          = "sslProvider"
 	SettingsNamePersistence          = "persistence"
+	SettingsNameLoginNotification    = "loginNotification"
 )
 
 type SettingsContent map[string]any
@@ -32,6 +33,11 @@ type SettingsContentForPersistence struct {
 	CertificatesWarningDaysBeforeExpire int `json:"certificatesWarningDaysBeforeExpire"`
 	CertificatesRetentionMaxDays        int `json:"certificatesRetentionMaxDays"`
 	WorkflowRunsRetentionMaxDays        int `json:"workflowRunsRetentionMaxDays"`
+}
+
+type SettingsContentForLoginNotification struct {
+	Enabled   bool     `json:"enabled"`
+	AccessIds []string `json:"accessIds"`
 }
 
 func (c SettingsContent) AsSSLProvider() *SettingsContentForSSLProvider {
@@ -65,5 +71,11 @@ func (c SettingsContent) AsPersistence() *SettingsContentForPersistence {
 		content.WorkflowRunsRetentionMaxDays = 0
 	}
 
+	return content
+}
+
+func (c SettingsContent) AsLoginNotification() *SettingsContentForLoginNotification {
+	content := &SettingsContentForLoginNotification{}
+	xmaps.Populate(c, content)
 	return content
 }

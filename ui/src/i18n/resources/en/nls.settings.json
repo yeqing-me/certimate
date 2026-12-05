@@ -48,6 +48,20 @@
         }
       }
     },
+    "login_notification": {
+      "title": "Login Notifications",
+      "form": {
+        "enabled": {
+          "label": "Enable login notifications"
+        },
+        "access_ids": {
+          "label": "Notification channels",
+          "placeholder": "Select notification channels",
+          "help_empty": "Select at least one notification channel",
+          "empty": "No notification channels. Add one in Access first."
+        }
+      }
+    },
     "2fa": {
       "title": "Two-factor authentication"
     }

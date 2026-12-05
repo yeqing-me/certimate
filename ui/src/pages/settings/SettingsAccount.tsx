@@ -1,12 +1,18 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { App, Button, Divider, Flex, Form, Input, Typography } from "antd";
+import { useMount } from "ahooks";
+import { App, Button, Divider, Flex, Form, Input, Select, Skeleton, Switch, Typography } from "antd";
 import { createSchemaFieldRule } from "antd-zod";
 import { z } from "zod";
 
+import Show from "@/components/Show";
+import { accessProvidersMap } from "@/domain/provider";
+import { type LoginNotificationSettingsContent, SETTINGS_NAMES, type SettingsModel } from "@/domain/settings";
 import { useAntdForm } from "@/hooks";
 import { authWithPassword, getAuthStore, save as saveAdmin } from "@/repository/admin";
+import { list as listAccesses } from "@/repository/access";
+import { get as getSettings, save as saveSettings } from "@/repository/settings";
 import { unwrapErrMsg } from "@/utils/error";
 
 const SettingsAccount = () => {
@@ -21,6 +27,11 @@ const SettingsAccount = () => {
 
       <h2>{t("settings.account.password.title")}</h2>
       <SettingsAccountPassword className="md:max-w-160" />
+
+      <Divider />
+
+      <h2>{t("settings.account.login_notification.title")}</h2>
+      <SettingsAccountLoginNotification className="md:max-w-160" />
 
       {/* <Divider />
 
@@ -222,6 +233,152 @@ const SettingsAccountPassword = ({ className, style }: { className?: string; sty
           </>
         )}
       </Form>
+    </div>
+  );
+};
+
+const SettingsAccountLoginNotification = ({ className, style }: { className?: string; style?: React.CSSProperties }) => {
+  const { t } = useTranslation();
+
+  const { message, notification } = App.useApp();
+
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [changed, setChanged] = useState(false);
+  const [model, setModel] = useState<SettingsModel<LoginNotificationSettingsContent>>();
+  const [enabled, setEnabled] = useState(false);
+  const [accessIds, setAccessIds] = useState<string[]>([]);
+  const [accessOptions, setAccessOptions] = useState<Array<{ label: string; value: string }>>([]);
+
+  useMount(async () => {
+    try {
+      const [settings, accesses] = await Promise.all([
+        getSettings(SETTINGS_NAMES.LOGIN_NOTIFICATION) as Promise<SettingsModel<LoginNotificationSettingsContent>>,
+        listAccesses(),
+      ]);
+
+      setModel(settings);
+      setEnabled(settings.content.enabled ?? false);
+      setAccessIds(settings.content.accessIds ?? []);
+      setAccessOptions(
+        accesses.items
+          .filter((item) => item.reserve === "notif")
+          .map((item) => {
+            const provider = accessProvidersMap.get(item.provider);
+            return {
+              label: provider ? `${item.name} (${t(provider.name)})` : item.name,
+              value: item.id,
+            };
+          })
+      );
+    } catch (err) {
+      notification.error({ title: t("common.text.request_error"), description: unwrapErrMsg(err) });
+    } finally {
+      setLoading(false);
+    }
+  });
+
+  useEffect(() => {
+    if (!enabled) {
+      return;
+    }
+
+    const input = document.getElementById("login-notification-channels") as HTMLInputElement | null;
+    if (!input) {
+      return;
+    }
+
+    const apply = () => {
+      if (input.type !== "search") {
+        input.type = "search";
+      }
+      input.readOnly = true;
+      input.setAttribute("autocomplete", "off");
+      input.setAttribute("data-bwignore", "true");
+      input.setAttribute("data-1p-ignore", "true");
+    };
+
+    apply();
+
+    const observer = new MutationObserver(apply);
+    observer.observe(input, { attributes: true, attributeFilter: ["type"] });
+    return () => observer.disconnect();
+  }, [enabled, loading]);
+
+  const isFormChanged = (nextEnabled: boolean, nextAccessIds: string[]) => {
+    const saved = model?.content;
+    return nextEnabled !== (saved?.enabled ?? false) || nextAccessIds.join("\n") !== (saved?.accessIds ?? []).join("\n");
+  };
+
+  const handleSave = async () => {
+    if (enabled && accessIds.length === 0) {
+      return;
+    }
+
+    setSaving(true);
+    try {
+      const record = {
+        ...(model ?? {}),
+        id: model?.id ?? "",
+        name: SETTINGS_NAMES.LOGIN_NOTIFICATION,
+        content: { enabled, accessIds },
+      } as SettingsModel<LoginNotificationSettingsContent>;
+
+      setModel(await saveSettings<LoginNotificationSettingsContent>(record));
+      setChanged(false);
+      message.success(t("common.text.operation_succeeded"));
+    } catch (err) {
+      notification.error({ title: t("common.text.request_error"), description: unwrapErrMsg(err) });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <div className={className} style={style}>
+      <Show when={!loading} fallback={<Skeleton active />}>
+        <Form layout="vertical">
+          <Form.Item label={t("settings.account.login_notification.form.enabled.label")}>
+            <Switch
+              checked={enabled}
+              onChange={(checked) => {
+                setEnabled(checked);
+                setChanged(isFormChanged(checked, accessIds));
+              }}
+            />
+          </Form.Item>
+
+          {enabled && (
+            <Form.Item
+              label={t("settings.account.login_notification.form.access_ids.label")}
+              extra={accessIds.length === 0 ? t("settings.account.login_notification.form.access_ids.help_empty") : void 0}
+              required
+            >
+              <Select
+                allowClear
+                mode="multiple"
+                showSearch={false}
+                autoComplete="off"
+                id="login-notification-channels"
+                notFoundContent={t("settings.account.login_notification.form.access_ids.empty")}
+                options={accessOptions}
+                placeholder={t("settings.account.login_notification.form.access_ids.placeholder")}
+                value={accessIds}
+                onChange={(values: string[]) => {
+                  setAccessIds(values);
+                  setChanged(isFormChanged(enabled, values));
+                }}
+              />
+            </Form.Item>
+          )}
+
+          <Form.Item>
+            <Button type="primary" disabled={!changed || (enabled && accessIds.length === 0)} loading={saving} onClick={handleSave}>
+              {t("common.button.save")}
+            </Button>
+          </Form.Item>
+        </Form>
+      </Show>
     </div>
   );
 };

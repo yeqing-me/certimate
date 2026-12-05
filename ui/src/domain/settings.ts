@@ -6,6 +6,7 @@ export const SETTINGS_NAMES = Object.freeze({
   SCRIPT_TEMPLATE: "scriptTemplate",
   SSL_PROVIDER: "sslProvider",
   PERSISTENCE: "persistence",
+  LOGIN_NOTIFICATION: "loginNotification",
 } as const);
 
 export type SettingsNames = (typeof SETTINGS_NAMES)[keyof typeof SETTINGS_NAMES];
@@ -55,5 +56,12 @@ export type PersistenceSettingsContent = {
   certificatesWarningDaysBeforeExpire?: number;
   certificatesRetentionMaxDays?: number;
   workflowRunsRetentionMaxDays?: number;
+};
+// #endregion
+
+// #region Settings: LoginNotification
+export type LoginNotificationSettingsContent = {
+  enabled: boolean;
+  accessIds: string[];
 };
 // #endregion

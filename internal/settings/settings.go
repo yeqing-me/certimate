@@ -10,4 +10,5 @@ func Setup() {
 	registerSettingsStoreByName(domain.SettingsNameSSLProvider)
 	registerSettingsStoreByName(domain.SettingsNamePersistence)
 	registerSettingsRecordEvents()
+	registerLoginNotificationHook()
 }

@@ -3,6 +3,7 @@ import { ClientResponseError } from "pocketbase";
 import { CA_PROVIDERS } from "@/domain/provider";
 import {
   type EmailsSettingsContent,
+  type LoginNotificationSettingsContent,
   type NotifyTemplateContent,
   type PersistenceSettingsContent,
   SETTINGS_NAMES,
@@ -23,6 +24,7 @@ interface SettingsContentMap {
   [SETTINGS_NAMES.SCRIPT_TEMPLATE]: ScriptTemplateContent;
   [SETTINGS_NAMES.SSL_PROVIDER]: SSLProviderSettingsContent;
   [SETTINGS_NAMES.PERSISTENCE]: PersistenceSettingsContent;
+  [SETTINGS_NAMES.LOGIN_NOTIFICATION]: LoginNotificationSettingsContent;
 }
 
 export const get = async <K extends SettingsNames | string, T extends NonNullable<unknown>>(
@@ -81,6 +83,14 @@ export const get = async <K extends SettingsNames | string, T extends NonNullabl
         (resp.content as PersistenceSettingsContent).certificatesWarningDaysBeforeExpire ??= 21;
         (resp.content as PersistenceSettingsContent).certificatesRetentionMaxDays ??= 0;
         (resp.content as PersistenceSettingsContent).workflowRunsRetentionMaxDays ??= 0;
+      }
+      break;
+
+    case SETTINGS_NAMES.LOGIN_NOTIFICATION:
+      {
+        resp.content ??= {};
+        (resp.content as LoginNotificationSettingsContent).enabled ??= false;
+        (resp.content as LoginNotificationSettingsContent).accessIds ??= [];
       }
       break;
   }

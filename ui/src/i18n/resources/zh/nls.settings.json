@@ -48,6 +48,20 @@
         }
       }
     },
+    "login_notification": {
+      "title": "登录通知",
+      "form": {
+        "enabled": {
+          "label": "启用登录通知"
+        },
+        "access_ids": {
+          "label": "通知方式",
+          "placeholder": "请选择通知方式",
+          "help_empty": "请至少选择一个通知方式",
+          "empty": "暂无通知渠道，请先在授权凭据中添加"
+        }
+      }
+    },
     "2fa": {
       "title": "双因子认证（2FA）"
     }
