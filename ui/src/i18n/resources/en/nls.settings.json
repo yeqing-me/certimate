@@ -56,12 +56,7 @@
   "appearance": {
     "tab": "Appearance",
     "theme": {
-      "title": "Theme",
-      "form": {
-        "value": {
-          "extra": "Reload the page for the change to take effect."
-        }
-      }
+      "title": "Theme"
     },
     "language": {
       "title": "Language",

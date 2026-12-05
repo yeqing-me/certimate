@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Divider, Form, Radio, type RadioChangeEvent, Select, theme } from "antd";
+import { Divider, Form, Radio, Select, theme } from "antd";
 import { produce } from "immer";
 
 import { useAppLocaleMenuItems } from "@/components/AppLocale";
@@ -35,29 +35,29 @@ const SettingsAppearance = () => {
 };
 
 const SettingsAppearanceTheme = ({ className, style }: { className?: string; style?: React.CSSProperties }) => {
-  const { t } = useTranslation();
-
   const { token: themeToken } = theme.useToken();
 
   const { themeMode, setThemeMode } = useBrowserTheme();
   const themeItems = useAppThemeMenuItems();
-  const [themeChanged, setThemeChanged] = useState(false);
 
-  const handleChange = (e: RadioChangeEvent) => {
-    if (e.target.value !== themeMode) {
-      setThemeChanged(true);
-      setThemeMode(e.target.value);
+  const handleChange = (value: string) => {
+    if (value !== themeMode) {
+      setThemeMode(value as Parameters<typeof setThemeMode>[0]);
     }
   };
 
   return (
     <div className={className} style={style}>
       <Form layout="vertical">
-        <Form.Item extra={themeChanged ? t("settings.appearance.theme.form.value.extra") : void 0}>
-          <Radio.Group block value={themeMode} onChange={handleChange}>
+        <Form.Item>
+          <Radio.Group block value={themeMode} onChange={(e) => handleChange(e.target.value)}>
             <div className="flex w-full items-center gap-4 max-md:flex-wrap">
               {themeItems.map((item) => (
-                <div className="relative max-w-44 flex-1/3 max-md:flex-1/2 max-sm:flex-1" key={item.key}>
+                <div
+                  className="relative max-w-44 flex-1/3 cursor-pointer max-md:flex-1/2 max-sm:flex-1"
+                  key={item.key}
+                  onClick={() => handleChange(item.key)}
+                >
                   <div className="overflow-hidden rounded-lg border border-solid" style={{ borderColor: themeToken.colorBorder }}>
                     <img className="mb-2 w-full" src={withBasePath(`/imgs/themes/${item.key}.png`)} />
                     <div className="mb-2 px-2">

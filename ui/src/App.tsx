@@ -1,5 +1,5 @@
 ﻿import "reflect-metadata";
-import { useEffect, useState } from "react";
+import { useLayoutEffect } from "react";
 import { RouterProvider } from "react-router-dom";
 import {
   IconCheck,
@@ -28,14 +28,12 @@ const antdThemesMap: Record<string, ThemeConfig> = {
 const RootApp = () => {
   const { theme: browserTheme } = useBrowserTheme();
 
-  const [antdTheme, setAntdTheme] = useState(antdThemesMap[browserTheme]);
+  const antdTheme = antdThemesMap[browserTheme];
   const antdLocale = useAntdLocale();
   useDayjsLocale();
   useZodLocale();
 
-  useEffect(() => {
-    setAntdTheme(antdThemesMap[browserTheme]);
-
+  useLayoutEffect(() => {
     const root = window.document.documentElement;
     root.classList.remove("light", "dark");
     root.classList.add(browserTheme);

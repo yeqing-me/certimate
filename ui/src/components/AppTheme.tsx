@@ -25,7 +25,6 @@ export const useAppThemeMenuItems = () => {
       onClick: () => {
         if (key !== themeMode) {
           setThemeMode(key as Parameters<typeof setThemeMode>[0]);
-          window.location.reload();
         }
       },
     };
