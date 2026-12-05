@@ -7,7 +7,7 @@ export default {
   editorconfig: true,
   htmlWhitespaceSensitivity: "ignore",
   jsxSingleQuote: false,
-  endOfLine: "crlf",
+  endOfLine: "auto",
   printWidth: 160,
   proseWrap: "preserve",
   quoteProps: "as-needed",

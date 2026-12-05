@@ -18,12 +18,15 @@ const useTriggerElement = (trigger: React.ReactNode, options?: UseTriggerElement
       return null;
     }
 
-    const el = isValidElement(trigger) ? trigger : createElement(Fragment, null, trigger);
+    const el = (isValidElement(trigger) ? trigger : createElement(Fragment, null, trigger)) as React.ReactElement<{
+      onClick?: (e: React.MouseEvent) => void;
+    }>;
+    const elProps = el.props;
     return cloneElement(el, {
-      ...el.props,
+      ...elProps,
       onClick: (e: React.MouseEvent) => {
         onClick?.(e);
-        el.props?.onClick?.(e);
+        elProps.onClick?.(e);
       },
     });
   }, [trigger, onClick]);

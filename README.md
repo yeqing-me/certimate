@@ -71,7 +71,7 @@ docker run -d \
 
 ## 🛠️ 本地开发
 
-环境要求：Go 1.25.14（必须固定此版本，Go 1.27 的 `encoding/json` v2 会导致 PocketBase 迁移栈溢出）、Node.js 24+、npm 11.10+。
+环境要求：Go 1.27.4（经测试 Go 1.27.2 会导致 PocketBase 迁移栈溢出）、Node.js 24+、npm 11.10+。
 
 ```bash
 # 拉取子模块
@@ -81,7 +81,7 @@ git submodule update --init --recursive
 cd ui && npm ci --allow-remote=all && cd ..
 
 # 终端 1：启动后端
-GOTOOLCHAIN=go1.25.14 go run main.go serve --http 127.0.0.1:8090
+go run main.go serve --http 127.0.0.1:8090
 
 # 终端 2：启动前端开发服务器
 npm --prefix=ui run dev
