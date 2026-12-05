@@ -65,7 +65,7 @@ const SettingsAbout = () => {
         <Typography.Text type="secondary">{t("settings.about.contributors.tips")}</Typography.Text>
       </div>
       <div className="mb-2 md:max-w-160">
-        <img className="max-w-full" src="https://contrib.rocks/image?repo=certimate-go/certimate" alt="Contributors" />
+        <img className="max-w-full" src="https://contrib.rocks/image?repo=yeqing-me/certimate" alt="Contributors" />
       </div>
 
       <Divider />

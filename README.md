@@ -4,8 +4,7 @@
 
 [![Stars](https://img.shields.io/github/stars/certimate-go/certimate?style=flat)](https://github.com/certimate-go/certimate)
 [![Forks](https://img.shields.io/github/forks/certimate-go/certimate?style=flat)](https://github.com/certimate-go/certimate)
-[![Docker Pulls](https://img.shields.io/docker/pulls/certimate/certimate?style=flat)](https://hub.docker.com/r/certimate/certimate)
-[![Release](https://img.shields.io/github/v/release/certimate-go/certimate?style=flat&sort=semver)](https://github.com/certimate-go/certimate/releases)
+[![Release](https://img.shields.io/github/v/release/yeqing-me/certimate?style=flat&sort=semver)](https://github.com/yeqing-me/certimate/releases)
 [![License](https://img.shields.io/github/license/certimate-go/certimate?style=flat)](https://mit-license.org/)
 
 </div>
@@ -25,44 +24,38 @@
 
 </div>
 
-<div align="center">
-
-English ｜ [简体中文](README_zh.md)
-
-</div>
-
 ---
 
-## 🚩 Introduction
+## 🚩 项目简介
 
-An open-source and free self-hosted SSL certificates ACME tool, automates the full-cycle of issuance, deployment, renewal, and monitoring visually.
+完全开源免费的自托管 SSL 证书 ACME 工具，申请、部署、续期、监控全流程自动化可视化，支持各大主流云厂商。
 
-- **Self-hosted**: Private deployment. All data is stored locally, to ensure data privacy and security.
-- **Cross Platforms**: Compatible with various operating systems, including Windows/Linux/macOS.
-- **Zero Dependencies**: No need to install databases, runtimes, or any frameworks. Ready to use out of the box.
-- **Low Resource Usage**: Extremely lightweight, requiring only ~20 MB of memory.
-- **Easy to Use**: Automates certificate management with a visual workflow — all with just a few simple configurations.
+- **自托管**：私有化安装，所有数据本地化存储，掌控数据的隐私与安全。
+- **跨平台**：Windows/Linux/macOS，全平台多架构可运行。
+- **零依赖**：无需安装数据库、运行时或复杂框架，一键启动，开箱即用。
+- **低占用**：超轻量的资源开销，仅需 ~20 MB 常驻内存。
+- **易操作**：图形化界面，通过简单配置即可完成证书的自动化管理。
 
-## 💡 Features
+## 💡 功能特性
 
-- Flexible workflow orchestration, fully automation from certificate application to deployment.
-- Supports requesting single/multiple/wildcard domain certificates, IP address certificates, with options for RSA or ECC key.
-- Supports DNS-01 challenge and HTTP-01 challenge both.
-- Supports various certificate formats such as PEM, PFX, JKS.
-- Supports more than 70+ domain registrars (e.g., AWS, Cloudflare, GoDaddy, Alibaba Cloud, Tencent Cloud, etc. [Check out full providers](https://docs.certimate.me/en-US/docs/reference/providers#supported-dns-providers)).
-- Supports more than 160+ deployment destinations (e.g., Kubernetes, CDN, WAF, load balancers, etc. [Check out full providers](https://docs.certimate.me/en-US/docs/reference/providers#supported-hosting-providers)).
-- Supports multiple notification channels including email, Discord, Slack, Telegram, DingTalk, Feishu, WeCom, and more.
-- Supports multiple ACME CAs including Let's Encrypt, Actalis, Google Trust Services, SSL.com, ZeroSSL, and more.
-- More features waiting to be discovered.
+- 灵活的工作流编排方式，证书从申请到部署完全自动化。
+- 支持申请单/多/泛域名证书、IP 地址证书，可选 RSA、ECC 私钥算法。
+- 支持 DNS-01（即基于域名解析验证）、HTTP-01（即基于文件验证）两种质询方式。
+- 支持 PEM、PFX、JKS 等多种格式输出证书。
+- 支持 70+ 域名托管商（如阿里云、腾讯云、AWS、Cloudflare、GoDaddy 等，[点此查看完整清单](https://docs.certimate.me/zh-CN/docs/reference/providers#supported-dns-providers)）。
+- 支持 160+ 部署目标（如 Kubernetes、CDN、WAF、负载均衡等，[点此查看完整清单](https://docs.certimate.me/zh-CN/docs/reference/providers#supported-hosting-providers)）。
+- 支持邮件、钉钉、飞书、企业微信、Discord、Slack、Telegram 等多种通知渠道。
+- 支持 Let's Encrypt、Actalis、Google Trust Services、SSL.com、ZeroSSL 等多种 ACME 证书颁发机构。
+- 更多特性等待探索。
 
-## 🚀 Quick Start
+## 🚀 快速启动
 
-**Run Certimate in 1 minute!**
+**1 分钟运行 Certimate！**
 
 <details>
-<summary>👉 Binary Installation: </summary>
+<summary>👉 二进制安装：</summary>
 
-Download the archived package of precompiled executable files directly from [GitHub Releases](https://github.com/certimate-go/certimate/releases), extract and then execute:
+从 [GitHub Releases](https://github.com/yeqing-me/certimate/releases) 页面下载预先编译好的可执行文件压缩包，解压缩后在终端中执行：
 
 ```bash
 ./certimate serve
@@ -71,7 +64,7 @@ Download the archived package of precompiled executable files directly from [Git
 </details>
 
 <details>
-<summary>👉 Docker Installation: </summary>
+<summary>👉 Docker 安装：</summary>
 
 ```bash
 docker run -d \
@@ -81,52 +74,54 @@ docker run -d \
   -v /etc/localtime:/etc/localtime:ro \
   -v /etc/timezone:/etc/timezone:ro \
   -v $(pwd)/data:/app/pb_data \
-  certimate/certimate:latest
+  ghcr.io/yeqing-me/certimate:latest
 ```
 
 </details>
 
-Visit `http://127.0.0.1:8090` in your browser.
+浏览器中访问 `http://127.0.0.1:8090`。
 
-Default administrator account:
+初始的管理员账号及密码：
 
-- Username: `admin@certimate.fun`
-- Password: `1234567890`
+- 账号：`admin@certimate.fun`
+- 密码：`1234567890`
 
-Work with Certimate right now. Or read other content in the documentation to learn more.
+即刻使用 Certimate。或者阅读文档中的其他内容以了解更多。
 
-## 📄 Documentation
+## 📄 使用手册
 
-For full documentation, please visit [docs.certimate.me](https://docs.certimate.me/).
+请访问文档站 [docs.certimate.me](https://docs.certimate.me/) 以阅读使用手册。
 
-Related articles:
+> （由于众所周知的原因，中国大陆用户可能需要 🪄 上网才能访问文档站。）
 
-> - [_Migrate to v0.4_](https://docs.certimate.me/en-US/docs/migrations/migrate-to-v0.4)
-> - [_使用 CNAME 完成 ACME DNS-01 质询_](https://docs.certimate.me/en-US/blog/cname)
-> - [_Why Certimate?_](https://docs.certimate.me/en-US/blog/why-certimate)
+相关文章：
 
-## 🖥️ Screenshot
+> - [《升级指南：迁移到 v0.4》](https://docs.certimate.me/zh-CN/docs/migrations/migrate-to-v0.4)
+> - [《使用 CNAME 完成 ACME DNS-01 质询》](https://docs.certimate.me/zh-CN/blog/cname)
+> - [《Why Certimate?》](https://docs.certimate.me/zh-CN/blog/why-certimate)
 
-[![Screenshot](https://i.imgur.com/4DAUKEE.gif)](https://www.youtube.com/watch?v=am_yzdfyNOE)
+## 🖥️ 运行界面
 
-## ⛔ Disclaimer
+[![Screenshot](https://i.imgur.com/4DAUKEE.gif)](https://www.bilibili.com/video/BV1xockeZEm2)
 
-This repository is available under the [MIT License](https://opensource.org/licenses/MIT), and distributed “as-is” without any warranty of any kind. The authors and contributors are not responsible for any damages or losses resulting from the use or inability to use this software, including but not limited to data loss, business interruption, or any other potential harm.
+## ⛔ 免责声明
 
-**No Warranties**: This software comes without any express or implied warranties, including but not limited to implied warranties of merchantability, fitness for a particular purpose, and non-infringement.
+Certimate 遵循 [MIT License](https://opensource.org/licenses/MIT) 开源协议，完全免费提供，旨在“按现状”供用户使用。作者及贡献者不对使用本软件所产生的任何直接或间接后果承担责任，包括但不限于性能下降、数据丢失、服务中断、或任何其他类型的损害。
 
-**User Responsibilities**: By using this software, you agree to take full responsibility for any outcomes resulting from its use.
+**无任何保证**：本软件不提供任何明示或暗示的保证，包括但不限于对特定用途的适用性、无侵权性、商用性及可靠性的保证。
 
-## 🌐 Join the Community
+**用户责任**：使用本软件即表示您理解并同意承担由此产生的一切风险及责任。
+
+## 🌐 加入社群
 
 - [Telegram](https://t.me/+ZXphsppxUg41YmVl)
-- Wechat Group (contact to the author [@usual2970](https://github.com/usual2970) to getting invitation)
+- 微信群聊（因微信自身限制需群主邀请，可先加 [@usual2970](https://github.com/usual2970) 好友）
 
   <img src="https://i.imgur.com/8xwsLTA.png" width="200"/>
 
-## ⭐ Star History
+## ⭐ 星标趋势
 
-Star Certimate on GitHub and be instantly notified of new releases!
+在 GitHub 上为 Certimate 添加 Star 星标关注，即可第一时间获取新版本发布通知！
 
 <a href="https://www.star-history.com/?repos=certimate-go%2Fcertimate&type=date&legend=bottom-right">
  <picture>
