@@ -110,7 +110,7 @@ npm --prefix=ui run lint          # 前端代码检查
 
 ## 🖥️ 运行界面
 
-[![Screenshot](https://i.imgur.com/4DAUKEE.gif)](https://www.bilibili.com/video/BV1xockeZEm2)
+[![Screenshot](https://i.imgur.com/tYcRq30.gif)](https://www.bilibili.com/video/BV1qjCQzvEDP)
 
 ## ⛔ 免责声明
 

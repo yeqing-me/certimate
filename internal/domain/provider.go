@@ -22,6 +22,7 @@ const (
 	AccessProviderTypeActalisSSL          = AccessProviderType("actalisssl")
 	AccessProviderTypeAkamai              = AccessProviderType("akamai")
 	AccessProviderTypeAliyun              = AccessProviderType("aliyun")
+	AccessProviderTypeAnyns               = AccessProviderType("anyns")
 	AccessProviderTypeAPISIX              = AccessProviderType("apisix")
 	AccessProviderTypeArvanCloud          = AccessProviderType("arvancloud")
 	AccessProviderTypeAsiaISPCDN          = AccessProviderType("asiaispcdn")
@@ -35,6 +36,7 @@ const (
 	AccessProviderTypeBaotaWAF            = AccessProviderType("baotawaf")
 	AccessProviderTypeBark                = AccessProviderType("bark")
 	AccessProviderTypeBeget               = AccessProviderType("beget")
+	AccessProviderTypeBitiful             = AccessProviderType("bitiful")
 	AccessProviderTypeBookMyName          = AccessProviderType("bookmyname")
 	AccessProviderTypeBunny               = AccessProviderType("bunny")
 	AccessProviderTypeBytePlus            = AccessProviderType("byteplus")
@@ -183,7 +185,7 @@ func (t ACMEChallengeProviderType) String() string {
 type ACMEDns01ProviderType ACMEChallengeProviderType
 
 func (t ACMEDns01ProviderType) String() string {
-	return t.String()
+	return string(t)
 }
 
 /*
@@ -203,6 +205,7 @@ const (
 	ACMEDns01ProviderTypeAliyun            = ACMEDns01ProviderType(AccessProviderTypeAliyun) // 兼容旧值，等同于 [ACMEDns01ProviderTypeAliyunDNS]
 	ACMEDns01ProviderTypeAliyunDNS         = ACMEDns01ProviderType(AccessProviderTypeAliyun + "-dns")
 	ACMEDns01ProviderTypeAliyunESA         = ACMEDns01ProviderType(AccessProviderTypeAliyun + "-esa")
+	ACMEDns01ProviderTypeAnyns             = ACMEDns01ProviderType(AccessProviderTypeAnyns)
 	ACMEDns01ProviderTypeArvanCloud        = ACMEDns01ProviderType(AccessProviderTypeArvanCloud)
 	ACMEDns01ProviderTypeAWS               = ACMEDns01ProviderType(AccessProviderTypeAWS) // 兼容旧值，等同于 [ACMEDns01ProviderTypeAWSRoute53]
 	ACMEDns01ProviderTypeAWSLightsail      = ACMEDns01ProviderType(AccessProviderTypeAWS + "-lightsail")
@@ -290,7 +293,7 @@ const (
 type ACMEHttp01ProviderType ACMEChallengeProviderType
 
 func (t ACMEHttp01ProviderType) String() string {
-	return t.String()
+	return string(t)
 }
 
 /*
@@ -364,6 +367,7 @@ const (
 	DeploymentProviderTypeBaotaPanelGoConsole           = DeploymentProviderType(AccessProviderTypeBaotaPanelGo + "-console")
 	DeploymentProviderTypeBaotaWAF                      = DeploymentProviderType(AccessProviderTypeBaotaWAF)
 	DeploymentProviderTypeBaotaWAFConsole               = DeploymentProviderType(AccessProviderTypeBaotaWAF + "-console")
+	DeploymentProviderTypeBitiful                       = DeploymentProviderType(AccessProviderTypeBitiful)
 	DeploymentProviderTypeBunnyCDN                      = DeploymentProviderType(AccessProviderTypeBunny + "-cdn")
 	DeploymentProviderTypeBytePlusALB                   = DeploymentProviderType(AccessProviderTypeBytePlus + "-alb")
 	DeploymentProviderTypeBytePlusAPIG                  = DeploymentProviderType(AccessProviderTypeBytePlus + "-apig")
